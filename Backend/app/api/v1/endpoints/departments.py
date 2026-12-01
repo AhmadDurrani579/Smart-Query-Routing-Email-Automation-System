@@ -42,8 +42,8 @@ def list_departments(
         department
         for department in departments
         if department.is_active
+        and (department.code or "").strip().upper() != "ADMIN"
     ]
-
 
 @router.get(
     "/{department_id}",

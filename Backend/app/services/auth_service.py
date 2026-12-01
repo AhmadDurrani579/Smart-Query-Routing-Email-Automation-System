@@ -58,6 +58,12 @@ def signup_user(db: Session, data: SignupRequest):
             detail="Invalid or inactive department",
         )
 
+    if (department.code or "").strip().upper() == "ADMIN":
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Admin department cannot be selected during registration"
+        )
+
     # 3. Automatically determine requested role.
     department_code = (department.code or "").strip().upper()
 
