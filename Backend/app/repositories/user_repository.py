@@ -21,23 +21,31 @@ def get_user_by_email(
 
 
 
+
 def create_user(
     db: Session,
     *,
     full_name: str,
     email: str,
     hashed_password: str,
-    department_id: int
+    department_id: int,
+    requested_role: str,
 ) -> User:
+
     user = User(
         full_name=full_name,
         email=email,
         hashed_password=hashed_password,
         department_id=department_id,
+
+        # Restricted until admin approval.
         role="STUDENT",
-        requested_role="STUDENT",
+
+        # Automatically determined from department.
+        requested_role=requested_role,
+
         approval_status="PENDING",
-        is_active=False
+        is_active=False,
     )
 
     db.add(user)
